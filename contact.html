@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Байланыс — Zhangirkhan</title>
+<link rel="icon" type="image/jpeg" href="media/Untitled_logo_1_free-file (1).jpg">
+<link rel="stylesheet" href="1.css">
+<script type="text/javascript" src="https://cdn.emailjs.com/sdk/3.2/email.min.js"></script>
+
+
+
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="index.html">Zhangirkhan</a>
+<nav class="main-nav">
+<a href="index.html">Басты бет</a>
+<a href="about.html">Мен туралы</a>
+<a href="projects.html">Жобалар</a>
+<a href="contact.html">Байланыс</a>
+</nav>
+<button class="nav-toggle" aria-label="menu">☰</button>
+</div>
+</header>
+
+
+<main class="container">
+<h1>Байланыс</h1>
+<p>Төмендегі форма арқылы хабарласыңыз — немесе тікелей электрондық пошта мен әлеуметтік желілер арқылы.</p>
+
+
+<form id="contactForm" class="contact-form" onsubmit="return handleForm(event)">
+<label>Аты-жөні
+<input type="text" name="name" required>
+</label>
+<label>Email
+<input type="email" name="email" required>
+</label>
+<label>Хабарлама
+<textarea name="message" rows="6" required></textarea>
+</label>
+<button class="btn" type="submit">Жіберу</button>
+</form>
+
+<div id="statusMessage" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc; display: none;"></div>
+
+<div class="contacts">
+<p><strong>Email:</strong> <a href="https://mail.google.com/mail/u/0/#inbox">jangirhantocabaev@gmail.com</a></p>
+<p><strong>WhatsApp:</strong> <a href="https://wa.me/7700xxxxxxx" target="_blank" rel="noopener">+7 777 658 13 62</a></p>
+</div>
+</main>
+
+
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© 2025 Zhangirkhan</p>
+</div>
+</footer>
+
+<script>
+  // ------------------------------------------------------------------
+  // Пішінді өңдеу функциясы
+  // ------------------------------------------------------------------
+  function handleForm(event) {
+      // Стандартты беттің қайта жүктелуін болдырмаймыз
+      event.preventDefault(); 
+    
+      const form = document.getElementById('contactForm');
+      const statusDiv = document.getElementById('statusMessage');
+      
+      // Жіберудің басталғаны туралы алдын-ала хабарлама
+      statusDiv.style.display = 'block';
+      statusDiv.style.backgroundColor = 'lightyellow'; // Уақытша статус стилі
+      statusDiv.style.color = 'black';
+      statusDiv.innerText = "Хабарлама жіберілуде...";
+      
+      // Пішін деректерін аламыз
+      const formData = {
+        name: form.name.value,
+        email: form.email.value,
+        message: form.message.value
+      };
+    
+      // EmailJS арқылы жіберу
+      emailjs.send(
+          // !!! МАҢЫЗДЫ: ӨЗ SERVICE ID-ҢІЗДІ ТЕКСЕРІҢІЗ !!!
+          'service_j5lsn2a', 
+          // !!! МАҢЫЗДЫ: ӨЗ TEMPLATE ID-ҢІЗДІ ТЕКСЕРІҢІЗ !!!
+          'template_zno7818', 
+          formData
+      )
+      .then(function(response) {
+          // Сәттілік
+          statusDiv.style.backgroundColor = '#d4edda'; // Жасыл түс
+          statusDiv.style.color = '#155724';
+          statusDiv.innerText = "✅ Хабарлама сәтті жіберілді!";
+          form.reset(); // Пішінді тазалау
+          
+          // Хабарламаны 5 секундтан кейін жасырамыз
+          setTimeout(() => {
+              statusDiv.style.display = 'none';
+          }, 5000); 
+
+      }, function(error) {
+          // Қате
+          statusDiv.style.backgroundColor = '#f8d7da'; // Қызыл түс
+          statusDiv.style.color = '#721c24';
+          statusDiv.innerText = `❌ Жіберу кезінде қате шықты. Қате коды: ${error.status}.`;
+          
+          // Қате туралы хабарламаны көрінетін күйде қалдырамыз
+      });
+    
+      return false;
+  }
+
+  // ------------------------------------------------------------------
+  // "Жоғарыға" батырмасына арналған код
+  // ------------------------------------------------------------------
+  const btn = document.createElement("button"); // Жаңа батырма элементін жасаймыз
+  btn.innerText = "▲"; // Батырмадағы мәтін
+  btn.id = "topBtn"; // ID тағайындау
+  document.body.appendChild(btn); // Батырманы құжат денесіне қосамыз
+
+  // "Жоғарыға" батырмасына арналған минималды стильдер
+  btn.style.position = "fixed"; // Бетті айналдырғанда орнында қалады
+  btn.style.bottom = "20px"; // Төменнен 20px қашықтық
+  btn.style.right = "20px"; // Оң жақтан 20px қашықтық
+  btn.style.padding = "10px";
+  btn.style.zIndex = "1000"; // Басқа элементтердің үстінде болуы үшін
+  btn.style.cursor = "pointer"; // Курсорды өзгерту
+
+  // Батырманы басқан кезде әрекет
+  btn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" }); // Бетті жоғарыға, тегіс жылжумен жылжыту
+</script>
+</body>
+</html>

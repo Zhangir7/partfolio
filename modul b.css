@@ -1,0 +1,240 @@
+/* ҚАЛЫПҚА КЕЛТІРУ */
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; /* Барлық элементтерге шекаралар мен толтыруларды қосу */
+}
+body {
+    background: #303030; 
+    font-family: Arial; 
+    color: #eee;
+}
+
+html { 
+    scroll-behavior: smooth; /* Бетті тегіс айналдыру */
+}
+
+/* ───────── ТАҚЫРЫП ───────── */
+.head {
+    width: 100%;
+    background: #1c1c1c;
+    position: fixed; /* Жоғарғы жағында бекітілген */
+    top: 0;
+    display: flex;
+    justify-content: center; /* Элементтерді ортаға теңеу */
+    gap: 10px; /* Элементтер арасындағы қашықтық */
+    padding: 10px;
+    z-index: 1000; /* Басқа элементтердің үстінде болуын қамтамасыз ету */
+}
+
+.head button {
+    padding: 10px 15px;
+    border: 1px solid #333;
+    background: #1f1f1f;
+    border-radius: 8px;
+    color: orange;
+    cursor: pointer;
+    transition: .3s; /* Өзгерістердің анимациясы */
+}
+.head button:hover { 
+    box-shadow: 0 0 10px orange; /* Тінтуірді апарғанда көлеңке эффектісі */
+}
+#kool {
+    color: orange;
+}
+
+/* ───────── БАСТЫ БЕТ ───────── */
+.glavnaya {
+    min-height: 100vh; /* Ең аз биіктігі — көру аймағының 100% */
+    background: url(media/pubg-playerunknowns-battlegrounds-pubg-pabg.webp) center/cover no-repeat; /* Фондық сурет */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 60px; /* Тақырып астындағы қашықтық */
+}
+
+.text h1 {
+    font-size: 2.6rem; 
+    color: orange; 
+    text-shadow: 3px 3px 2px #000; /* Мәтіннің көлеңкесі */
+}
+.text p {
+    font-size: 1.4rem; 
+    color: orange; 
+    margin: 10px 0;
+}
+
+#do {
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: #222;
+    border: 1px solid #333;
+    color: orange;
+    cursor: pointer;
+}
+#do:hover { 
+    box-shadow: 0 0 10px orange; 
+}
+
+/* ───────── БАННЕР ───────── */
+#op {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover; /* Суретті толық толтыру */
+}
+
+/* ───────── ТАҚЫРЫПШАЛАР ───────── */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Бейімделетін тор */
+    gap: 10px;
+    padding: 20px;
+}
+
+.features a {
+    background: rgba(255,255,255,0.06);
+    padding: 15px;
+    color: orange;
+    text-align: center;
+    border-radius: 10px;
+    text-decoration: none;
+    border: 1px solid #333;
+    transition: .3s;
+}
+
+.features a:hover {
+    box-shadow: 0 0 10px orange;
+    background: rgba(255,165,0,0.1);
+}
+
+/* ───────── КАРТОЧКА ───────── */
+.card {
+    background: rgba(255,255,255,0.07);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 15px;
+    max-width: 900px;
+    backdrop-filter: blur(6px); /* Артқы фонды бұлдырату эффектісі */
+    border: 1px solid rgba(255,165,0,0.3);
+    box-shadow: 0 0 15px rgba(255,165,0,0.25);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+/* ───────── ТІЗІМДЕР ───────── */
+.list {
+    margin: 15px 0;
+}
+.list li {
+    margin: 10px 0; 
+    line-height: 1.4; /* Жол аралық қашықтық */
+}
+
+/* ───────── ТАҚЫРЫПШАНЫҢ МАЗМҰНЫ ───────── */
+.tab-content {
+    display: none; 
+    animation: fade .5s; /* Жоғалу анимациясы */
+}
+.tab-content:target {
+    display: block; /* Сәйкес ID-ге сілтеме жасалғанда көрсету */
+}
+
+@keyframes fade {
+    from {
+        opacity: 0; 
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1; 
+        transform: translateY(0);
+    }
+}
+
+/* ───────── КӨШБАСШЫЛАР ТАБЛИЦАСЫ ───────── */
+.leaderboard {
+    width: 100%;
+    border-collapse: collapse; /* Кесте шекараларын біріктіру */
+    margin: 20px 0;
+}
+.leaderboard th, .leaderboard td {
+    padding: 10px;
+    border: 1px solid #444;
+}
+.leaderboard th {
+    background: #222; 
+    color: orange;
+}
+.leaderboard tr:nth-child(even) {
+    background: rgba(255,255,255,0.05); /* Жұп жолдардың фондық түсі */
+}
+
+/* ───────── ТӨМЕНГІ КОЛОНТИТУЛ ───────── */
+footer {
+    text-align: center; 
+    padding: 20px;
+}
+#pm {
+    width: 90%; 
+    max-width: 700px;
+}
+
+/* ───── ПАЙДАЛАНУ ТӘЖІРИБЕСІН ЖАҚСАРТУ ───── */
+
+/* Мазмұн енді тақырыптың астына жасырылмайды */
+main {
+    padding-top: 80px;
+}
+
+/* Жапсырмалы тақырыпшалар */
+.features {
+    position: sticky; /* Айналдырғанда бекітілген күйде қалады */
+    top: 60px;
+    background: #303030;
+    z-index: 500;
+}
+
+/* Белсенді тақырыпша */
+.features a:target,
+.features a.active {
+    box-shadow: 0 0 15px orange;
+    transform: scale(1.03); /* Кішкене үлкейту */
+}
+
+/* Карточка — жұмсақ әрі ұқыпты */
+.card {
+    line-height: 1.6;
+}
+
+/* Мәтін тым кең созылмайды */
+.card p, .card ul {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* Тақырыпша мазмұны тегіс */
+.tab-content {
+    padding-bottom: 40px;
+}
+
+/* Батырмалар — басқанда жағымды */
+button, a {
+    -webkit-tap-highlight-color: transparent; /* Ұялы телефондардағы басу кезіндегі түсті алып тастау */
+}
+
+/* Телефонға бейімдеу */
+@media (max-width: 768px) {
+    .text h1 {
+        font-size: 2rem;
+    }
+    .text p {
+        font-size: 1.1rem;
+    }
+    .head {
+        flex-wrap: wrap; /* Элементтерді жаңа жолға орау */
+    }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Материалдық нүктенің динамикасы</title>
+<style>
+    body {
+        background: #0d0d0d;
+        color: #eee;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 10px;
+    }
+    h1 { margin: 10px; }
+    canvas {
+        background: linear-gradient(#111, #1a1a1a);
+        border: 1px solid #333;
+        margin-top: 15px;
+        border-radius: 8px;
+    }
+    #formulas {
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #aaffdd;
+    }
+    .formula-title {
+        color: #fff;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Материалдық нүктенің тербелісі</h1>
+<p>Күш (F) және жылдамдық (v) векторлары көрсетілген.</p>
+
+<canvas id="canvas" width="900" height="450"></canvas>
+
+<!-- 📌 ФОРМУЛАЛАР ОСЫ ЖЕРДЕ КӨРСЕТІЛЕДІ -->
+<div id="formulas">
+    <div class="formula-title">Қолданылған формулалар:</div>
+
+    <p><b>1) Серіппе күші (Гук заңы):</b><br>
+    <span style="color:#ff7777">F = −k · (x − x₀)</span></p>
+
+    <p><b>2) Ньютонның II заңы:</b><br>
+    <span style="color:#77ffaa">a = F / m</span></p>
+
+</div>
+
+<script>
+// ------------------------------------------------------------------
+let x = 200;
+let v = 0;
+const m = 1;
+const k = 0.03;
+const damping = 0.99;
+const x0 = 450;
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+// ------------------------------------------------------------------
+function drawArrow(x, y, dx, dy, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4;
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dx, y + dy);
+    ctx.stroke();
+
+    const len = Math.hypot(dx, dy);
+    if (len > 3) {
+        const ux = dx / len;
+        const uy = dy / len;
+
+        ctx.beginPath();
+        ctx.moveTo(x + dx, y + dy);
+        ctx.lineTo(x + dx - 10*ux + 5*uy, y + dy - 10*uy - 5*ux);
+        ctx.lineTo(x + dx - 10*ux - 5*uy, y + dy - 10*uy + 5*ux);
+        ctx.fillStyle = color;
+        ctx.fill();
+    }
+}
+
+// ------------------------------------------------------------------
+function update() {
+    const F = -k * (x - x0);
+    const a = F / m;
+
+    v += a;
+    v *= damping;
+    x += v;
+}
+
+// ------------------------------------------------------------------
+function drawMassPoint() {
+    const segments = 20;
+    const amp = 10;
+    const springLength = x - x0;
+
+    ctx.strokeStyle = "#55ffaa";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x0, 225);
+
+    for (let i = 0; i <= segments; i++) {
+        const t = i / segments;
+        const px = x0 + springLength * t;
+        const py = 225 + Math.sin(t * Math.PI * 6) * amp;
+        ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    const grad = ctx.createRadialGradient(x, 225, 3, x, 225, 18);
+    grad.addColorStop(0, "#77ffee");
+    grad.addColorStop(1, "#009977");
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, 225, 18, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#44ccaa";
+    ctx.stroke();
+
+    drawArrow(x, 225, (x0 - x) * 0.15, 0, "#ff4444");
+    drawArrow(x, 225, v * 5, 0, "#44aaff");
+}
+
+// ------------------------------------------------------------------
+function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    update();
+    drawMassPoint();
+
+    requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>
